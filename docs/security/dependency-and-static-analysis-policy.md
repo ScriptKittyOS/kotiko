@@ -124,11 +124,12 @@ check reads it:
   with a comment saying why; GitHub keeps who dismissed it and when.
 - **ESLint**: an `eslint-disable-next-line <rule> -- <reason>` comment.
 
-Accepted findings today: in `osv-scanner.toml`, GHSA-fc5q-39xc-vjpf (picomatch, dev-only, until
-2026-12-17); the Sobelow skips are `Traversal.FileModule` on file paths that come from the
-server's own settings or an operator's command line, never from a request, and `DOS.Regex`
-on regexes built from the spec data shipped with the server (script names, model deny
-globs, pronunciation marks and respelling alphabets), never from a request.
+Accepted findings today: none in `osv-scanner.toml` (GHSA-fc5q-39xc-vjpf, picomatch, was
+withdrawn on 2026-11-18 and its entry removed); the Sobelow skips are `Traversal.FileModule`
+on file paths that come from the server's own settings or an operator's command line, never
+from a request, and `DOS.Regex` on regexes built from the spec data shipped with the server
+(script names, model deny globs, pronunciation marks and respelling alphabets), never from a
+request.
 
 ## Running the checks yourself
 
