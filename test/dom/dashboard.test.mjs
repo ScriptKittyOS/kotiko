@@ -184,7 +184,10 @@ describe("states (§11)", () => {
     assert.equal(cards[0].getAttribute("aria-pressed"), "true", "All is selected");
     assert.equal(cards[1].querySelector(".shelf-title").textContent, "Русский");
     assert.equal(cards[1].querySelector(".shelf-title").lang, "ru");
-    assert.equal(cards[1].getAttribute("aria-label"), "Russian, Русский, 5 words");
+    // The name leads with the card's visible text, in its order (WCAG 2.5.3 Label in Name).
+    assert.equal(cards[0].getAttribute("aria-label"), `All, every language, ${cards[0].querySelector(".shelf-count").textContent} words`);
+    assert.equal(cards[1].getAttribute("aria-label"), "Русский, Russian, 5 (words), +2 this week");
+    assert.equal(cards[1].textContent, "Русский Russian 5 +2 this week", "the card's text keeps its words apart");
     assert.equal(d.$("#app").dataset.ready, "true");
   });
 

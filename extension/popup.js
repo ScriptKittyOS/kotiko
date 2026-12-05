@@ -482,6 +482,7 @@
     },
     icon(l.hidden ? "circle" : "check", 14),
     el("span", { class: "chip-label", lang: l.lang, dir: "auto" }, l.endonym),
+    " ", // a word break: 2.5.3
     el("span", { class: "chip-count num", "aria-hidden": "true" }, I18n.formatNumber(l.count)));
     // On: a check; off: a hollow circle (06 §10), so state never relies on color.
     main.querySelector(".icon").classList.add("chip-glyph");
