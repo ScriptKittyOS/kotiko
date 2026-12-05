@@ -3,7 +3,11 @@
 All notable changes to Kotiko. From the next release on, this file is generated from
 Conventional Commits by release-please.
 
-## Unreleased
+## [1.0.2](https://github.com/ScriptKittyOS/kotiko/compare/v1.0.1...v1.0.2) (2026-12-05)
+
+Small fixes to the dashboard and popup, clearer wording about unencrypted server
+addresses, and a security update for the optional server. Your words and settings carry
+over as they are.
 
 - The dashboard's Add words sheet no longer shows a stray "null" beside "Learning" when you
   read one language.
@@ -20,21 +24,16 @@ Conventional Commits by release-please.
   the server starts, now say what actually travels unencrypted: your words and the server's
   answers. Your access key never does; Kotiko signs each request with it instead of sending
   it.
-
-## [1.0.2](https://github.com/ScriptKittyOS/kotiko/compare/v1.0.1...v1.0.2) (2026-12-05)
+- If you run your own Kotiko server: it now uses Plug 1.20.4, which fixes CVE-2026-120287.
 
 
 ### Bug fixes
 
-* 1.0.x launch-check findings (Recently deleted, focus after Move, Enter in the picker, HTTP warning wording, release docs) ([9a9f5c7](https://github.com/ScriptKittyOS/kotiko/commit/9a9f5c7f458f5c33d52ef3cfff4a27a7cc2cb46b))
 * **dashboard:** focus stays in place after moving a word to another language ([93d79a4](https://github.com/ScriptKittyOS/kotiko/commit/93d79a4ff6c04d39ad70ee87911de786963e81cf))
-* **dashboard:** no stray "null" beside Learning in the add sheet ([db9f09f](https://github.com/ScriptKittyOS/kotiko/commit/db9f09f34f3ddd34f062a8d38145dd8604834eaa))
 * **dashboard:** no stray "null" beside Learning in the add sheet ([d694085](https://github.com/ScriptKittyOS/kotiko/commit/d69408533db3162bf2f58bfb687dc930e38e506c))
 * **dashboard:** Recently deleted follows deletes and restores with words in this browser ([50f17b5](https://github.com/ScriptKittyOS/kotiko/commit/50f17b5ed46877c783f96f8f85defa6ee80f3a92))
-* **deps:** plug 1.20.4 for CVE-2026-120287; accept the dev-only picomatch ReDoS for 30 days ([275793c](https://github.com/ScriptKittyOS/kotiko/commit/275793cc840de7b1d08daca2ddfc3f61f15365b3))
-* **deps:** plug 1.20.4 for CVE-2026-120287; accept the dev-only picomatch ReDoS for 30 days ([a461d1e](https://github.com/ScriptKittyOS/kotiko/commit/a461d1e4438a211043be4f169239b6bcffcc43aa))
 * **popup:** Enter in the language picker picks the first match ([6da0ac9](https://github.com/ScriptKittyOS/kotiko/commit/6da0ac9c567aba90fcdb5b806d4007b174385b2a))
-* **server:** give Sobelow 0.19's new DOS.Regex check a reason at each site ([cb5d90e](https://github.com/ScriptKittyOS/kotiko/commit/cb5d90e6d247c79f273ae36e0ae51e2a2a26b49f))
+* **server:** Plug 1.20.4 for CVE-2026-120287 ([a461d1e](https://github.com/ScriptKittyOS/kotiko/commit/a461d1e4438a211043be4f169239b6bcffcc43aa))
 * the plain-HTTP warnings say the words travel unencrypted, not the access key ([509c743](https://github.com/ScriptKittyOS/kotiko/commit/509c743aa85db844288050726d3786ba7b42609e))
 
 ## [1.0.1](https://github.com/ScriptKittyOS/kotiko/compare/v1.0.0...v1.0.1) (2026-10-08)
