@@ -152,6 +152,9 @@ defmodule Kotiko.Lang do
   # Older Erlang/OTP releases (26, with Elixir 1.15) bundle a PCRE that doesn't know
   # every Unicode script name in the CLDR data. Those scripts are skipped there rather
   # than crashing every add; only detection of that script is lost on that OTP.
+  # Sobelow: `name` is a script name from spec/languages.json, shipped with the server,
+  # never from a request; each regex is compiled once and cached.
+  # sobelow_skip ["DOS.Regex"]
   defp script_regex(name) do
     key = {__MODULE__, :script, name}
 
