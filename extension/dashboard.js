@@ -642,11 +642,16 @@
         "aria-label": extra.label,
         onclick: () => setParams({ lang: selected && lang ? null : lang || null }),
       },
+      // The spaces keep the card's text in separate words ("Español Spanish 3"), which the
+      // name has to contain word for word (WCAG 2.5.3). The card and its foot are flex
+      // boxes, so the spaces aren't drawn.
       el("span", { class: "shelf-title", lang: lang || null, dir: "auto" }, title),
+      " ",
       el("span", { class: "shelf-sub" }, sub),
+      " ",
       el("span", { class: "shelf-foot" },
         el("span", { class: "shelf-count num" }, I18n.formatNumber(count)),
-        meta));
+        (meta ?? []).flatMap((m) => [" ", m])));
       const li = el("li", { class: `shelf-item${extra.hidden ? " is-hidden" : ""}` }, main);
       if (extra.menu) {
         li.append(el("button", {
@@ -665,9 +670,19 @@
     const items = [card("", t("dash_shelf_all"), t("dash_shelf_all_sub"), total, null, { label: t("dash_shelf_all_label", { count: total }) })];
     for (const e of entries) {
       const meta = [];
-      if (e.week) meta.push(el("span", { class: "shelf-week" }, t("dash_shelf_week", { count: e.week })));
-      if (e.hidden) meta.push(el("span", { class: "shelf-hidden" }, icon("circle", 12), t("dash_shelf_hidden")));
-      const label = t(e.hidden ? "dash_shelf_card_label_hidden" : "dash_shelf_card_label", { language: e.name, endonym: endonym(e.lang), count: e.count });
+      // The name follows the card's visible text, in the same order, so it contains what a
+      // voice-control user reads off the card (WCAG 2.5.3 Label in Name).
+      const name = [t("dash_shelf_card_label", { language: e.name, endonym: endonym(e.lang), count: e.count })];
+      if (e.week) {
+        const week = t("dash_shelf_week", { count: e.week });
+        meta.push(el("span", { class: "shelf-week" }, week));
+        name.push(week);
+      }
+      if (e.hidden) {
+        meta.push(el("span", { class: "shelf-hidden" }, icon("circle", 12), t("dash_shelf_hidden")));
+        name.push(t("dash_shelf_hidden_label"));
+      }
+      const label = name.join(", ");
       items.push(card(e.lang, endonym(e.lang), e.name, e.count, meta, { label, hidden: e.hidden, menu: e }));
     }
     items.push(el("li", { class: "shelf-item" }, el("button", { class: "shelf-card shelf-start", type: "button", onclick: startLanguage },

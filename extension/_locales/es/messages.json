@@ -746,8 +746,8 @@
     "description": "Second line of the All card."
   },
   "dash_shelf_all_label_one": {
-    "message": "Todos los idiomas, $COUNT$ palabra",
-    "description": "Accessible name of the All card.",
+    "message": "Todas, todos los idiomas, $COUNT$ palabra",
+    "description": "Accessible name of the All card. Starts with the card's visible text (dash_shelf_all, dash_shelf_all_sub, the count), in that order (WCAG 2.5.3).",
     "placeholders": {
       "count": {
         "content": "{count}"
@@ -755,8 +755,8 @@
     }
   },
   "dash_shelf_all_label_other": {
-    "message": "Todos los idiomas, $COUNT$ palabras",
-    "description": "Accessible name of the All card.",
+    "message": "Todas, todos los idiomas, $COUNT$ palabras",
+    "description": "Accessible name of the All card. Starts with the card's visible text (dash_shelf_all, dash_shelf_all_sub, the count), in that order (WCAG 2.5.3).",
     "placeholders": {
       "count": {
         "content": "{count}"
@@ -764,8 +764,8 @@
     }
   },
   "dash_shelf_card_label_one": {
-    "message": "$LANGUAGE$, $ENDONYM$, $COUNT$ palabra",
-    "description": "Accessible name of a language card. {language} in the interface language, {endonym} in its own.",
+    "message": "$ENDONYM$, $LANGUAGE$, $COUNT$ (palabra)",
+    "description": "Accessible name of a language card, in the order the card shows it (WCAG 2.5.3): {endonym} in the language itself, {language} in the interface language, then the count. The unit is in parentheses so the visible text stays an unbroken run of the name.",
     "placeholders": {
       "language": {
         "content": "{language}"
@@ -779,8 +779,8 @@
     }
   },
   "dash_shelf_card_label_other": {
-    "message": "$LANGUAGE$, $ENDONYM$, $COUNT$ palabras",
-    "description": "Accessible name of a language card.",
+    "message": "$ENDONYM$, $LANGUAGE$, $COUNT$ (palabras)",
+    "description": "Accessible name of a language card, in the order the card shows it (WCAG 2.5.3): {endonym} in the language itself, {language} in the interface language, then the count. The unit is in parentheses so the visible text stays an unbroken run of the name.",
     "placeholders": {
       "language": {
         "content": "{language}"
@@ -793,35 +793,9 @@
       }
     }
   },
-  "dash_shelf_card_label_hidden_one": {
-    "message": "$LANGUAGE$, $ENDONYM$, $COUNT$ palabra, oculta en las páginas",
-    "description": "Accessible name of a hidden language's card.",
-    "placeholders": {
-      "language": {
-        "content": "{language}"
-      },
-      "endonym": {
-        "content": "{endonym}"
-      },
-      "count": {
-        "content": "{count}"
-      }
-    }
-  },
-  "dash_shelf_card_label_hidden_other": {
-    "message": "$LANGUAGE$, $ENDONYM$, $COUNT$ palabras, ocultas en las páginas",
-    "description": "Accessible name of a hidden language's card.",
-    "placeholders": {
-      "language": {
-        "content": "{language}"
-      },
-      "endonym": {
-        "content": "{endonym}"
-      },
-      "count": {
-        "content": "{count}"
-      }
-    }
+  "dash_shelf_hidden_label": {
+    "message": "oculto (en las páginas)",
+    "description": "Added to a hidden language card's accessible name. Starts with dash_shelf_hidden, the word the card shows (WCAG 2.5.3); the rest is in parentheses."
   },
   "dash_shelf_week_one": {
     "message": "+$COUNT$ esta semana",
