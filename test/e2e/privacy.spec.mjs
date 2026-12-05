@@ -244,7 +244,7 @@ test("the bundled privacy policy opens from the settings and renders as text", a
   expect(await policy.locator("#policy").getAttribute("lang")).toBe("en");
 });
 
-test("the server address warns when the access key would cross a network unencrypted", async ({ context, extensionId, popup }) => {
+test("the server address warns when words would cross a network unencrypted", async ({ context, extensionId, popup }) => {
   const dash = await context.newPage();
   await dash.goto(`chrome-extension://${extensionId}/dashboard.html#settings/connection`);
   const field = dash.locator("#serverUrl");
@@ -253,7 +253,8 @@ test("the server address warns when the access key would cross a network unencry
   await expect(warn).toBeHidden();
   await field.fill("http://192.168.1.5:4747");
   await expect(warn).toBeVisible();
-  await expect(warn).toContainText("http://");
+  // Requests are signed (Kotiko-HMAC v2): the words travel in the clear, never the key (SCR-844 F6).
+  await expect(warn).toHaveText("This address starts with http://, so your words and your server's answers travel unencrypted (your access key itself is never sent). If anyone else shares this network, use an https:// address (for example with tailscale serve).");
   await field.fill("http://100.101.102.103:4747");
   await expect(warn).toBeHidden();
   await field.fill("https://home.example");

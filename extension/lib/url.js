@@ -9,7 +9,7 @@
 //     -> { ok: true, url: "http://192.168.1.5:4747" }
 //   normalizeServerUrl("http://user:pw@host")
 //     -> { ok: false, code: "server_address_invalid", hint: "..." }
-//   sendsInClear("http://192.168.1.5:4747")  -> true  (the token would cross the network unencrypted)
+//   sendsInClear("http://192.168.1.5:4747")  -> true  (words would cross the network unencrypted)
 //   pinLoopback("http://localhost:11434/v1") -> "http://127.0.0.1:11434/v1"
 //
 // Plain-http `localhost` always becomes 127.0.0.1 (slice 54, B-01). Browsers resolve the
@@ -95,10 +95,11 @@
     return { ok: true, url: pinLoopback(`${u.protocol}//${u.host}${path}`) };
   }
 
-  // An address whose requests (and the token in them) cross a network unencrypted: plain
-  // http:// to anywhere but this computer (127.0.0.0/8, ::1, localhost) or a Tailscale
-  // address (100.64.0.0/10, fd7a:115c:a1e0::/48, *.ts.net), whose traffic WireGuard
-  // encrypts (slice 28 §5). The address still works; the settings say so under the field.
+  // An address whose requests and answers (the words in them; never the token, which only
+  // signs them) cross a network unencrypted: plain http:// to anywhere but this computer
+  // (127.0.0.0/8, ::1, localhost) or a Tailscale address (100.64.0.0/10,
+  // fd7a:115c:a1e0::/48, *.ts.net), whose traffic WireGuard encrypts (slice 28 §5). The
+  // address still works; the settings say so under the field.
   function sendsInClear(input) {
     const n = normalizeServerUrl(input);
     if (!n.ok) return false;

@@ -40,7 +40,7 @@ Kotiko has two parts: the browser extension, and an optional server you run your
 - **It listens only on your computer** unless you change `BIND`, on both loopback
   addresses (`127.0.0.1` and `::1`), so no other account on the computer can listen on the
   one a browser tries for `localhost` and receive your token. When you change `BIND`, it
-  says at startup who can now reach it, and warns when your token would cross a network in plain
+  says at startup who can now reach it, and warns when your words would cross a network in plain
   HTTP (repeating that warning daily when the address is reachable from the internet).
 - **It answers only to names it knows**, so a web page can't reach it by pointing its own
   domain at your computer (DNS rebinding). Unknown names get `421`. You add names with
@@ -107,8 +107,10 @@ Kotiko has two parts: the browser extension, and an optional server you run your
   your words wherever they like; so the server refuses to start in a folder others can
   write in, when one of its files is a link, or when the folder or one of its files
   belongs to another account.
-- **Privacy on a network if you use plain HTTP** to a server on another machine. The token
-  and your words travel unencrypted. Use Tailscale or HTTPS through a reverse proxy.
+- **Privacy on a network if you use plain HTTP** to a server on another machine. Your words
+  and the server's answers travel unencrypted. The token doesn't: the extension signs each
+  request with it instead of sending it (a `Bearer` token you send yourself, as with `curl`,
+  does travel). Use Tailscale or HTTPS through a reverse proxy.
 - **Privacy from the model provider you chose.** Lookups go to it under its terms.
 - **That pages can't tell Kotiko changed their text.** A page's own scripts can see swapped
   words.

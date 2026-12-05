@@ -68,8 +68,10 @@ The address the server listens on.
 - Example: your Tailscale address, to use the extension on another computer.
 - At start, the server logs who can reach it. For a local network address, `0.0.0.0` or a
   public address, that line is a warning: the server speaks plain HTTP, so anyone on the way
-  can read the token. Use Tailscale or put HTTPS in front (README, "Browse on another
-  machine"). Tailscale addresses (100.64.0.0/10) get an informational line.
+  can read your words and the server's answers (not the token: the extension signs each
+  request with it, though a `Bearer` token sent with `curl` would show). Use Tailscale or put
+  HTTPS in front ([Using the server from another machine](https://kotiko.org/server/remote-access/)).
+  Tailscale addresses (100.64.0.0/10) get an informational line.
 - Wrong: a name that doesn't resolve stops the server.
 
 ### `ALLOWED_HOSTS`

@@ -4953,8 +4953,8 @@
     "description": "Warning under the address of a lookup service (\"Another service\", Ollama, LM Studio) in Settings and on the welcome page, when the address uses http:// and isn't on this computer or a Tailscale network. Lookups still work. Keep http:// and https:// as they are."
   },
   "server_url_unencrypted": {
-    "message": "This address starts with http://, so your access key travels unencrypted. If anyone else shares this network, use an https:// address (for example with tailscale serve).",
-    "description": "Warning under the server address field when the address uses http:// and isn't on this computer or a Tailscale network. The connection still works. Keep http://, https:// and \"tailscale serve\" as they are."
+    "message": "This address starts with http://, so your words and your server's answers travel unencrypted (your access key itself is never sent). If anyone else shares this network, use an https:// address (for example with tailscale serve).",
+    "description": "Warning under the server address field when the address uses http:// and isn't on this computer or a Tailscale network. The connection still works. Kotiko signs each request with the access key instead of sending it, so only the words and the server's answers are readable on the network. Keep http://, https:// and \"tailscale serve\" as they are."
   },
   "error_address_changed": {
     "message": "Where Kotiko sends your words was changed outside its settings, so it sent nothing there. Open Settings, check your word lookups and server address, and save them again.",

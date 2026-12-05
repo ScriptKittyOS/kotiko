@@ -4,11 +4,13 @@
 defmodule Kotiko.Exposure do
   @moduledoc """
   Who can reach the server, judged from the address it listens on (BIND), so startup can
-  say plainly whether the token crosses a network in cleartext.
+  say plainly whether words cross a network in cleartext. The extension never sends the
+  token (it signs each request with it, `Kotiko-HMAC v2`), so over plain HTTP what others
+  can read is the words and the server's answers.
   """
   import Bitwise
 
-  @advice "Use Tailscale or HTTPS: see \"Browse on another machine\" in the README."
+  @advice "Use Tailscale or HTTPS: see https://kotiko.org/server/remote-access/"
 
   @doc """
   Returns `{level, class, message}`: level `:info` or `:warning`, class one of
@@ -26,17 +28,18 @@ defmodule Kotiko.Exposure do
       :lan ->
         {:warning, :lan,
          "Listening on your local network over plain HTTP (#{url}). Anyone on this " <>
-           "network can see your token in transit. #{@advice}"}
+           "network can read your words and the server's answers in transit. #{@advice}"}
 
       :all ->
         {:warning, :all,
          "Listening on every network interface over plain HTTP (#{url}). Anyone who can " <>
-           "reach this computer can see your token in transit. #{@advice}"}
+           "reach this computer can read your words and the server's answers in transit. " <>
+           @advice}
 
       :public ->
         {:warning, :public,
          "This address is reachable from the internet over plain HTTP (#{url}). Anyone " <>
-           "along the way can see your token. #{@advice}"}
+           "along the way can read your words and the server's answers. #{@advice}"}
     end
   end
 

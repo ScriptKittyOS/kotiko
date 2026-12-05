@@ -11,8 +11,9 @@ with a server at home:
 2. Restart the server.
 3. In Kotiko's **Settings**, **Your Kotiko server**, use `http://<that address>:4747`.
 
-Tailscale encrypts the traffic. On a plain local network the access key travels unencrypted,
-and the server warns about that when it starts.
+Tailscale encrypts the traffic. On a plain local network your words and the server's answers
+travel unencrypted, and the server warns about that when it starts. The access key itself is
+never sent: Kotiko signs each request with it.
 
 ## Names and proxies
 

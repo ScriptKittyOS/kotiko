@@ -33,7 +33,13 @@ defmodule Kotiko.ExposureTest do
                Exposure.classify(unquote(Macro.escape(ip)), "http://x:4747")
 
       assert message =~ "http://x:4747"
-      if unquote(level) == :warning, do: assert(message =~ "plain HTTP")
+
+      if unquote(level) == :warning do
+        assert message =~ "plain HTTP"
+        # Requests are signed, never carry the token (SCR-844 F6): the words are what shows.
+        assert message =~ "your words and the server's answers"
+        refute message =~ "token"
+      end
     end
   end
 
