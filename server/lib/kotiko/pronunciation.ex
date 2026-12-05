@@ -181,6 +181,9 @@ defmodule Kotiko.Pronunciation do
          end))
   end
 
+  # Sobelow: `marks` are code points from spec/pronunciation.json, shipped with the server,
+  # never from a request; the result is one character class.
+  # sobelow_skip ["DOS.Regex"]
   defp mark_regex(marks) do
     class =
       Enum.map_join(marks, fn m ->
@@ -235,6 +238,9 @@ defmodule Kotiko.Pronunciation do
 
   def valid?(_, _, _), do: false
 
+  # Sobelow: `alphabet` is a respelling key's alphabet from the shipped spec, never from a
+  # request, and it is escaped; the result is one anchored character class.
+  # sobelow_skip ["DOS.Regex"]
   defp chars(alphabet, tones) do
     letters = Regex.escape(String.downcase(alphabet) <> String.upcase(alphabet))
     Regex.compile!("^[#{letters}#{if tones, do: "0-9"}' -]+$", "u")
