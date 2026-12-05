@@ -11,8 +11,8 @@ You need `git`, `sha256sum` (macOS: `shasum -a 256`) and the [GitHub CLI](https:
 
 ## 1. The tag
 
-The release manager signs each tag with their own key, listed in `.github/allowed_signers`
-(SSH) or `.github/release-keys.asc` (GPG), and in [MAINTAINERS.md](../MAINTAINERS.md).
+The release manager signs each tag with their own SSH key, listed in `.github/allowed_signers`
+and in [MAINTAINERS.md](../MAINTAINERS.md).
 
 ```sh
 git clone https://github.com/ScriptKittyOS/kotiko.git && cd kotiko
@@ -20,9 +20,11 @@ git fetch --tags
 git -c gpg.ssh.allowedSignersFile=.github/allowed_signers verify-tag v1.0.0
 ```
 
-The output starts with `Good "git" signature for <maintainer>`. For a GPG-signed tag, import
-the release keys first: `gpg --import .github/release-keys.asc`, then `git verify-tag v1.0.0`
-shows "Good signature".
+The output starts with `Good "git" signature for <maintainer>`. Every release so far is
+signed with an SSH key. The release workflow would also accept a GPG key from
+`.github/release-keys.asc`, but no release key is GPG, so that file doesn't exist; if one is
+ever added, import it first (`gpg --import .github/release-keys.asc`) and `git verify-tag
+v1.0.0` shows "Good signature".
 
 Then check that the signed tag carries this tag's name. The signature covers the tag object,
 not the name you fetched it under, so a release candidate's signed object could be pushed

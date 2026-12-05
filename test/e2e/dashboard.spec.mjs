@@ -86,6 +86,67 @@ test("delete in two steps with Undo, then restore from Recently deleted", async 
   await expect(row(dash, "犬")).toHaveCount(1);
 });
 
+// SCR-844 F3 (WCAG 2.4.3): choosing a language in the Move menu puts focus back where the
+// learner was, never on the page itself.
+test("after Move, focus stays on the moved word's row, the next row once it leaves, or the inspector's Move", async ({ context, server, popup, extensionId }) => {
+  await server.control({ words: [...WORDS, { id: 5, lang: "ru", language: "Russian", native: "кот", romanization: "kot", english: "cat", forms: ["cat"], note: null }] });
+  const p = await popup.connect(server.kotikoUrl, server.token);
+  const dash = await openFromPopup(context, p);
+  const grid = dash.locator("#grid");
+  const active = () => dash.evaluate(() => document.getElementById(document.getElementById("grid").getAttribute("aria-activedescendant") ?? "")?.querySelector(".w-native")?.textContent ?? null);
+  const langOf = async (native) => (await server.state()).v1.find((w) => w.native === native).lang;
+  // M on the active row, then a language by its first letter and Enter: keyboard only.
+  const moveTo = async (letter) => {
+    await dash.keyboard.press("m");
+    await expect(dash.locator("#layer .menu")).toBeVisible();
+    await dash.keyboard.press(letter);
+    await dash.keyboard.press("Enter");
+    await expect(dash.locator("#layer .menu")).toHaveCount(0);
+  };
+
+  // Still listed, moved through Other language…'s picker: focus on the list, the moved
+  // word's row active.
+  await grid.focus();
+  await dash.keyboard.press("Home");
+  while ((await active()) !== "犬") await dash.keyboard.press("ArrowDown");
+  const word = "犬";
+  await moveTo("o");
+  await expect(dash.locator(".lang-picker")).toBeVisible();
+  await dash.keyboard.type("Korean");
+  await dash.keyboard.press("Enter");
+  await expect.poll(() => langOf(word)).toBe("ko");
+  await expect(grid).toBeFocused();
+  await expect.poll(active).toBe(word);
+
+  // Gone from a list showing one language: focus on the list, the next word active.
+  await dash.goto(`chrome-extension://${extensionId}/dashboard.html#words?lang=ru`);
+  await expect(dash.locator("#app")).toHaveAttribute("data-ready", "true");
+  await expect(dash.locator(".wrow")).toHaveCount(2);
+  await grid.focus();
+  await dash.keyboard.press("Home");
+  const first = await active();
+  const second = first === "дом" ? "кот" : "дом";
+  await moveTo("k");
+  await expect.poll(() => langOf(first)).toBe("ko");
+  await expect(dash.locator(".wrow")).toHaveCount(1);
+  await expect(grid).toBeFocused();
+  await expect.poll(active).toBe(second);
+
+  // From the inspector's Move: back on that button.
+  await row(dash, second).click();
+  await dash.locator("#inspector .insp-move").click();
+  await expect(dash.locator("#layer .menu")).toBeVisible();
+  await dash.keyboard.press("a");
+  await dash.keyboard.press("Enter");
+  await expect.poll(() => langOf(second)).toBe("ar");
+  await expect(dash.locator("#inspector .insp-move")).toBeFocused();
+
+  // Any menu: choosing an item puts focus back on what opened it, as Esc does.
+  await dash.locator('[data-filter="status"]').click();
+  await dash.getByRole("menuitemradio", { name: "Paused", exact: true }).click();
+  await expect(dash.locator('[data-filter="status"]')).toBeFocused();
+});
+
 test("a word added in the popup appears in the open dashboard without a reload", async ({ context, server, popup }) => {
   await server.control({ words: WORDS });
   const p = await popup.connect(server.kotikoUrl, server.token);

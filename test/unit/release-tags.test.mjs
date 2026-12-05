@@ -9,7 +9,7 @@
 import { test, before, after } from "node:test";
 import assert from "node:assert/strict";
 import { execFileSync, spawnSync } from "node:child_process";
-import { copyFileSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { copyFileSync, existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -259,4 +259,31 @@ test("a signed candidate's tag object under a release's name is refused", () => 
   assert.equal(r.status, 1, r.stdout);
   assert.doesNotMatch(r.stdout, /prerelease=false/);
   assert.match(r.stderr, /signed as v9\.9\.9-rc\.1, not v9\.9\.9/);
+});
+
+// SCR-844 F8: the release docs say what the repository holds. Once a version is out (the
+// manifest at 1.0.0 or later) and a signing key is listed, no doc may still say there is no
+// release, no tag or no key, and the verify guide may not send people to a key file that
+// isn't there.
+test("the release docs match the repository: a version out, a signing key listed", () => {
+  const read = (p) => readFileSync(join(ROOT, p), "utf8");
+  const version = JSON.parse(read(".release-please-manifest.json"))["."];
+  const keys = read(".github/allowed_signers").split("\n").filter((l) => l.trim() && !l.startsWith("#"));
+  assert.ok(Number(version.split(".")[0]) >= 1, `released: ${version}`);
+  assert.ok(keys.length >= 1, "a key in .github/allowed_signers");
+  const stale = [
+    /no (?:public )?release (?:has been|exists)/i,
+    /no version tag exists/i,
+    /git tag(?: -l`?)?:? (?:is )?empty/i,
+    /gh release list`?:? (?:is )?empty/i,
+    /lists none yet|no key yet/i,
+    /keeps saying 0\.2\.0/,
+  ];
+  for (const doc of ["docs/best-practices.md", "docs/stores.md", "docs/verify.md", "SECURITY.md"]) {
+    for (const re of stale) assert.doesNotMatch(read(doc), re, doc);
+  }
+  if (!existsSync(join(ROOT, ".github/release-keys.asc"))) {
+    assert.doesNotMatch(read("docs/verify.md"), /listed in `\.github\/allowed_signers`\s+\(SSH\) or `\.github\/release-keys\.asc`/);
+    assert.match(read("docs/verify.md"), /no release key is GPG, so that file doesn't exist/);
+  }
 });

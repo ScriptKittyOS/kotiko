@@ -100,7 +100,9 @@
         const keys = changedKeys(changes.words.oldValue, changes.words.newValue);
         if (keys.size && !explainedByOwn(keys)) emit("sync");
       }
-      if (changes.recentlyDeleted) emit("deleted");
+      // Server mode keeps Recently deleted in storage; local mode keeps tombstones in its
+      // store, and the pages' list update says when one was written (lib/projection.js).
+      if (changes.recentlyDeleted || changes.wordsVersion?.newValue?.deleted === true) emit("deleted");
     }
 
     return {

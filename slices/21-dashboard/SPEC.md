@@ -630,6 +630,10 @@ changed.
   background records words deleted from extension pages in `storage.local.recentlyDeleted`
   (30 days, at most 5,000) and the view reads that. Words deleted on Telegram or another
   device don't appear there until [39](../39-multi-device-sync/SPEC.md)'s change feed.
+  With words in this browser (slice 11) the view reads the store's own tombstones, which no
+  storage key mirrors: the projection's `wordsVersion` carries `deleted: true` when its
+  writes deleted, restored or imported words, and the open view reloads on it, its own
+  deletes and Undo included (SCR-844).
 - **Selection and bulk** (§6): click, Shift+click, Ctrl/Cmd+click, checkboxes on hover and
   on every row once something is checked, Ctrl/Cmd+A; the floating bar with Pause, Resume,
   Move to…, Delete (Restore in Recently deleted), each undoable. 500 words delete in one
@@ -637,7 +641,10 @@ changed.
 - **Keyboard** (§12) when focus is in the list: arrows, Home/End, Page Up/Down, Enter,
   Space, Shift+arrows, Ctrl/Cmd+A, Delete/Backspace, P, M, N, Esc (inspector, then
   selection, then search), Ctrl/Cmd+Z, ? (a dialog listing them), / from anywhere. The
-  search field has focus when the page opens, so finding a word is one step.
+  search field has focus when the page opens, so finding a word is one step. Choosing a
+  menu item puts focus back on what opened the menu, as Esc does; after Move to…, focus
+  is on the list with the moved word's row active while it's listed, else the row now in
+  its place, or back on the inspector's Move when it came from there (SCR-844).
 - **The refresh line** (§3) from `GET /api/v1/jobs/pronunciation-refresh`, polled every
   15 s while the page is visible and the job isn't done; Pause and Resume post the action;
   the visible numbers follow the job and the `role="status"` copy is announced at most once

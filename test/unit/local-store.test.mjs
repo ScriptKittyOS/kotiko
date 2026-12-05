@@ -170,6 +170,18 @@ describe("the projection for content scripts", () => {
     assert.equal(fake.store.local.wordsVersion.n, 2);
     assert.equal(fake.store.local.wordsVersion.by, "dash-1");
   });
+
+  test("the projector says when a write deleted or restored a word, once (the dashboard's Recently deleted)", async () => {
+    const fake = createFakeChrome();
+    const p = L.Projection.createProjector({ list: async () => [rec("a")], storage: fake.chrome.storage.local, bases: async () => ["en"], debounceMs: 20 });
+    await p.flush();
+    assert.equal("deleted" in fake.store.local.wordsVersion, false, "an edit says nothing about tombstones");
+    p.schedule({ deleted: true });
+    await p.schedule();
+    assert.equal(fake.store.local.wordsVersion.deleted, true, "coalesced with a later write, the delete still counts");
+    await p.flush();
+    assert.equal("deleted" in fake.store.local.wordsVersion, false, "and only for the projection it was part of");
+  });
 });
 
 describe("the add queue", () => {

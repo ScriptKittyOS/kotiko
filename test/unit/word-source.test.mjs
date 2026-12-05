@@ -90,6 +90,17 @@ describe("the server source", () => {
     assert.equal(seen.length, 3);
   });
 
+  test("local mode: a pages' list update that deleted or restored a word reloads Recently deleted, our own included", async () => {
+    const { src, onChanged } = source(() => ({}));
+    const seen = [];
+    src.subscribe(({ reason }) => seen.push(reason));
+    // Local mode keeps tombstones in IndexedDB: no `recentlyDeleted` change ever comes.
+    onChanged.dispatch({ wordsVersion: { newValue: { n: 4, at: 1, by: "me", deleted: true } } }, "local");
+    onChanged.dispatch({ wordsVersion: { newValue: { n: 5, at: 2, by: null, deleted: true } } }, "local");
+    onChanged.dispatch({ wordsVersion: { newValue: { n: 6, at: 3, by: "me" } } }, "local");
+    assert.deepEqual(seen, ["deleted", "version", "deleted"]);
+  });
+
   test("changedKeys compares the pages' list by language and spelling", () => {
     const a = [{ lang: "ru", native: "Дом", english: "house" }, { lang: "ar", native: "بيت", english: "house" }];
     const b = [{ lang: "ru", native: "дом", english: "home" }, { lang: "ar", native: "بيت", english: "house" }, { lang: "ja", native: "猫" }];

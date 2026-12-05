@@ -7,16 +7,14 @@ The pipeline is [slice 30](../slices/30-release-pipeline/SPEC.md); the workflow 
 
 ## Versions
 
-The first public release is **v1.0.0** (DECISIONS 2026-10-05). 0.2.0 was the last version of
-the personal tool, so `main` keeps saying 0.2.0 until 1.0.0 is released; the work since is
-under `## Unreleased` in the CHANGELOG. `release-please-config.json` pins the next release
-with `"release-as": "1.0.0"`, so the release PR proposes 1.0.0 whatever the commits say.
-Before launch, builds for slice 54's review are release candidates on the release PR's head:
-`v1.0.0-rc.1`, `v1.0.0-rc.2`, and so on (below). The stores get `v1.0.0` only.
-
-**After v1.0.0 ships, remove `"release-as"`** (one line, in the PR that follows the
-release); from then on release-please picks the version from the commits: `fix` gives
-1.0.1, `feat` 1.1.0, a breaking change 2.0.0.
+The first public release was **v1.0.0** (DECISIONS 2026-10-05), on 2026-10-08, with v1.0.1
+the same day; 0.2.0 was the last version of the personal tool, and nothing was released in
+between. Before launch, builds for slice 54's review were release candidates on the release
+PR's head, `v1.0.0-rc.1` to `v1.0.0-rc.4` (below); candidates never go to the stores.
+`release-please-config.json` pinned the first release with `"release-as": "1.0.0"`; the pin
+was removed once it shipped, so release-please now picks the version from the commits: `fix`
+gives the next patch (after 1.0.1, 1.0.2), `feat` the next minor (1.1.0), a breaking change
+2.0.0. Work not yet released is under `## Unreleased` in the CHANGELOG.
 
 ## How a release happens
 

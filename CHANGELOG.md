@@ -7,6 +7,19 @@ Conventional Commits by release-please.
 
 - The dashboard's Add words sheet no longer shows a stray "null" beside "Learning" when you
   read one language.
+- With your words kept in this browser, the dashboard's Recently deleted now shows a word as
+  soon as you delete it, here or from the popup, and drops it when you restore it or press
+  Undo, without reloading the page.
+- On the dashboard, moving a word to another language with M or Move to… no longer loses
+  your place: the keyboard focus stays on that word in the list, on the next word if it
+  left the list, or on the inspector's Move button. Choosing from any of the dashboard's
+  menus now returns focus to the button that opened it.
+- In the popup's language picker, pressing Enter in the search box now picks the first
+  language it lists, as the dashboard's picker does.
+- The warnings about a server address that starts with http://, in the extension and when
+  the server starts, now say what actually travels unencrypted: your words and the server's
+  answers. Your access key never does; Kotiko signs each request with it instead of sending
+  it.
 
 ## [1.0.1](https://github.com/ScriptKittyOS/kotiko/compare/v1.0.0...v1.0.1) (2026-10-08)
 
