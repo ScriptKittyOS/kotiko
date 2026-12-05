@@ -132,7 +132,10 @@ operator's command line, never from a request.
 ## Running the checks yourself
 
 ```bash
-cd server && mix sobelow && mix deps.audit && mix hex.audit
+cd server
+mix sobelow && mix hex.audit
+# Run the lockfile audit with Elixir 1.17 or newer.
+MIX_ENV=audit mix deps.get && MIX_ENV=audit mix deps.audit
 # OSV-Scanner: download a release from github.com/google/osv-scanner, then
 osv-scanner scan source --config osv-scanner.toml \
   -L package-lock.json -L site/package-lock.json -L server/mix.lock

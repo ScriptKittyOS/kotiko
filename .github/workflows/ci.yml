@@ -119,7 +119,11 @@ jobs:
       - run: mix credo --strict
         if: matrix.current
       - run: mix hex.audit
-      - run: mix deps.audit
+      # mix_audit's YAML parser requires a newer Elixir than the minimum server runtime.
+      - run: mix deps.get && mix deps.audit
+        if: matrix.current
+        env:
+          MIX_ENV: audit
       # Security-focused static analysis: any finding fails (server/.sobelow-conf).
       - run: mix sobelow
         if: matrix.current
