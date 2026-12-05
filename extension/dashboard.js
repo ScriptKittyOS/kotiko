@@ -1141,13 +1141,41 @@
   function moveMenu(anchor, ids) {
     const current = new Set(ids.map((id) => state.byId.get(id)?.lang));
     const langs = M.shelf(state.groups, { languageName: (l) => languageName(l), uiLocale: I18n.locale() }).map((e) => e.lang).filter((l) => !(current.size === 1 && current.has(l)));
+    const recordIds = ids.flatMap((id) => state.byId.get(id)?.records.map((r) => r.id) ?? []);
+    // Where focus goes once a language is chosen (27 §3, WCAG 2.4.3): back to the
+    // inspector's Move button it came from, else the list, on the moved word's row while
+    // it's listed (else the row now in its place). After the move re-renders, again, unless
+    // the learner has gone elsewhere meanwhile.
+    const fromInspector = !!anchor.closest?.("#inspector");
+    const refocus = () => {
+      const back = fromInspector && state.open ? $("inspector").querySelector(".insp-move") : null;
+      if (back) back.focus();
+      else focusListOn(recordIds);
+    };
+    const move = async (lang) => {
+      const done = moveGroups(ids, lang);
+      const settle = () => [document.body, $("grid"), null].includes(document.activeElement) && refocus();
+      settle();
+      await done;
+      settle();
+    };
     openMenu(anchor, [
-      ...langs.map((l) => ({ label: languageName(l), lang: l, run: () => moveGroups(ids, l) })),
+      ...langs.map((l) => ({ label: languageName(l), lang: l, run: () => move(l) })),
       { label: t("dash_move_elsewhere"), run: async () => {
         const lang = await pickLanguage({ title: t("dash_move_title"), exclude: current });
-        if (lang) moveGroups(ids, lang);
+        if (lang) move(lang);
       } },
-    ]);
+    ], { focus: refocus });
+  }
+
+  // Focus on the list, its active row on the word holding one of `recordIds` while it's
+  // listed; else the active row stays where it was (the next word, once one has left).
+  function focusListOn(recordIds) {
+    const i = state.view.findIndex((id) => groupById(id)?.records.some((r) => recordIds.includes(r.id)));
+    if (i >= 0) state.active = i;
+    if (state.view.length) scrollToActive();
+    renderWindow(false);
+    $("grid").focus({ preventScroll: true });
   }
 
   // ---------------------------------------------------------------------------------
@@ -1932,7 +1960,9 @@
   // ---------------------------------------------------------------------------------
   // Menus, dialogs and the language picker (27 §3 patterns).
 
-  function openMenu(anchor, items, { radio = false } = {}) {
+  // Choosing an item closes the menu and puts focus back on what opened it, as Esc does, or
+  // where `focus()` puts it, before the item runs (WCAG 2.4.3).
+  function openMenu(anchor, items, { radio = false, focus = () => anchor.focus() } = {}) {
     closeMenus();
     const menu = el("div", { class: "menu", role: "menu" });
     const buttons = items.map((it) => el("button", {
@@ -1943,6 +1973,7 @@
       tabindex: "-1",
       onclick: () => {
         closeMenus();
+        focus();
         it.run();
       },
     }, radio ? el("span", { class: "menu-check", "aria-hidden": "true" }, it.checked ? icon("check", 16) : null) : null, el("span", { lang: it.lang ?? null }, it.label)));

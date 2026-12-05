@@ -10,6 +10,10 @@ Conventional Commits by release-please.
 - With your words kept in this browser, the dashboard's Recently deleted now shows a word as
   soon as you delete it, here or from the popup, and drops it when you restore it or press
   Undo, without reloading the page.
+- On the dashboard, moving a word to another language with M or Move to… no longer loses
+  your place: the keyboard focus stays on that word in the list, on the next word if it
+  left the list, or on the inspector's Move button. Choosing from any of the dashboard's
+  menus now returns focus to the button that opened it.
 
 ## [1.0.1](https://github.com/ScriptKittyOS/kotiko/compare/v1.0.0...v1.0.1) (2026-10-08)
 

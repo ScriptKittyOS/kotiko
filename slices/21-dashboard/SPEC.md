@@ -641,7 +641,10 @@ changed.
 - **Keyboard** (§12) when focus is in the list: arrows, Home/End, Page Up/Down, Enter,
   Space, Shift+arrows, Ctrl/Cmd+A, Delete/Backspace, P, M, N, Esc (inspector, then
   selection, then search), Ctrl/Cmd+Z, ? (a dialog listing them), / from anywhere. The
-  search field has focus when the page opens, so finding a word is one step.
+  search field has focus when the page opens, so finding a word is one step. Choosing a
+  menu item puts focus back on what opened the menu, as Esc does; after Move to…, focus
+  is on the list with the moved word's row active while it's listed, else the row now in
+  its place, or back on the inspector's Move when it came from there (SCR-844).
 - **The refresh line** (§3) from `GET /api/v1/jobs/pronunciation-refresh`, polled every
   15 s while the page is visible and the job isn't done; Pause and Resume post the action;
   the visible numbers follow the job and the `role="status"` copy is announced at most once
