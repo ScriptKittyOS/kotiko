@@ -1,0 +1,10 @@
+{
+  "@context": "https://openvex.dev/ns/v0.2.0",
+  "@id": "https://github.com/ScriptKittyOS/kotiko/blob/main/vex/kotiko.openvex.json",
+  "author": "ScriptKittyOS and the Kotiko contributors <security@scriptkittyos.com>",
+  "role": "Project maintainers",
+  "timestamp": "2026-12-05T00:00:00Z",
+  "version": 1,
+  "tooling": "Hand-written; kept in step with osv-scanner.toml by test/unit/vex.test.mjs",
+  "statements": []
+}
