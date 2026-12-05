@@ -16,11 +16,11 @@
     "e2e": "playwright test"
   },
   "devDependencies": {
-    "@astrojs/starlight": "0.43.1",
-    "@playwright/test": "1.65.1",
-    "astro": "7.4.13",
+    "@astrojs/starlight": "0.43.2",
+    "@playwright/test": "1.65.2",
+    "astro": "7.4.14",
     "axe-core": "4.14.1",
-    "sharp": "0.35.5"
+    "sharp": "0.35.6"
   },
   "overrides": {
     "@expressive-code/core": {
