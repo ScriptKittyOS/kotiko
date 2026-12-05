@@ -48,11 +48,41 @@ describe("popover-style.js", () => {
     assert.match(components, /@media \(forced-colors: active\)/);
   });
 
-  test("adopt() falls back to a <style> where adoptedStyleSheets is missing", () => {
+  // jsdom 31 has constructable stylesheets and adoptedStyleSheets; jsdom 30 has the
+  // constructor only. Each test loads its own copy of the script (it keeps one sheet per
+  // load) and takes the support away by hand, so both paths run on either jsdom.
+  const shadow = () => {
     const { window } = new JSDOM("<p></p>");
-    const host = window.document.createElement("div");
-    const root = host.attachShadow({ mode: "closed" });
-    assert.equal(style.adopt(root, window.document), "style");
-    assert.equal(root.querySelector("style").textContent, style.css);
+    const root = window.document.createElement("div").attachShadow({ mode: "closed" });
+    return { window, root };
+  };
+
+  test("adopt() falls back to a <style> where constructable stylesheets are missing", () => {
+    const { window, root } = shadow();
+    delete window.CSSStyleSheet.prototype.replaceSync;
+    const fresh = requireExt("ui/popover-style.js");
+    assert.equal(fresh.adopt(root, window.document), "style");
+    assert.equal(root.querySelector("style").textContent, fresh.css);
+  });
+
+  test("adopt() falls back to a <style> where the root refuses the sheet", () => {
+    const { window, root } = shadow();
+    Object.defineProperty(root, "adoptedStyleSheets", { configurable: true, set() { throw new TypeError("not here"); } });
+    const fresh = requireExt("ui/popover-style.js");
+    assert.equal(fresh.adopt(root, window.document), "style");
+    assert.equal(root.querySelector("style").textContent, fresh.css);
+  });
+
+  test("adopt() uses adoptedStyleSheets where the document has them, one sheet for every root", (t) => {
+    const { window, root } = shadow();
+    if (!("adoptedStyleSheets" in root)) return t.skip("this jsdom has no adoptedStyleSheets");
+    const fresh = requireExt("ui/popover-style.js");
+    const other = window.document.createElement("div").attachShadow({ mode: "closed" });
+    assert.equal(fresh.adopt(root, window.document), "adopted");
+    assert.equal(fresh.adopt(other, window.document), "adopted");
+    assert.equal(root.querySelector("style"), null);
+    assert.equal(root.adoptedStyleSheets.length, 1);
+    assert.equal(root.adoptedStyleSheets[0], other.adoptedStyleSheets[0]);
+    assert.ok(root.adoptedStyleSheets[0].cssRules.length > 10);
   });
 });
