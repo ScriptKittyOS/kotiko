@@ -63,6 +63,18 @@ test("tagging is refused without a section, with leftovers under Unreleased, or 
   assert.match(checkChangelog(RELEASED, "v0.3.0")[0], /isn't a release version/);
 });
 
+test("tagging is refused while an entry is listed twice (a PR's commit and its merge commit)", () => {
+  const twice = RELEASED.replace(
+    "* **extension:** bulk add ([ff493a9](https://github.com/ScriptKittyOS/kotiko/commit/ff493a9))",
+    "* **extension:** bulk add ([ff493a9](https://github.com/ScriptKittyOS/kotiko/commit/ff493a9))\n" +
+      "* **extension:** bulk add ([1234abc](https://github.com/ScriptKittyOS/kotiko/commit/1234abc))",
+  );
+  const problems = checkChangelog(twice, "0.3.0");
+  assert.equal(problems.length, 1);
+  assert.match(problems[0], /lists "\*\*extension:\*\* bulk add" more than once/);
+  assert.deepEqual(checkChangelog(RELEASED, "0.3.0"), [], "one of each passes");
+});
+
 test("release candidates are tagged before their CHANGELOG section exists", () => {
   assert.deepEqual(checkChangelog("# Changelog\n\n## Unreleased\n\n- wip\n", "0.3.0-rc.1"), []);
 });
