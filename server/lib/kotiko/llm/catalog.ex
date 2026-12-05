@@ -345,6 +345,9 @@ defmodule Kotiko.LLM.Catalog do
 
   defp expiring?(_other, _now, _margin), do: false
 
+  # Sobelow: `pattern` is a deny entry from spec/models.json, shipped with the server,
+  # never from a request or a /models answer; every piece is escaped and only `*` widens.
+  # sobelow_skip ["DOS.Regex"]
   defp glob(pattern) do
     pattern
     |> String.split("*")
