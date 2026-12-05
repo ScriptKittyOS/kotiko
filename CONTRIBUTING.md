@@ -12,6 +12,12 @@ The roadmap is in [`slices/`](slices/README.md): one folder per piece of work, e
 
 To help: pick a slice, comment on its issue so others know, and open a pull request.
 
+**New here?** Start with an issue labelled
+[good first issue](https://github.com/ScriptKittyOS/kotiko/labels/good%20first%20issue): small,
+self-contained tasks, some needing no code at all (a translation, a name checked in Anki).
+[help wanted](https://github.com/ScriptKittyOS/kotiko/labels/help%20wanted) lists the tasks
+where outside help matters most.
+
 ## Setup
 
 You need Elixir 1.15 or newer and Node 22.

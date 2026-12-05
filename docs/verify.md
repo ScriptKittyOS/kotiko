@@ -2,7 +2,8 @@
 
 Each release on GitHub has the two extension zips (the exact files the release workflow
 uploads to the Chrome Web Store and Firefox Add-ons; [section 3](#3-the-store-versions) says
-what the stores add), the server's SBOM (`kotiko-server-X.Y.Z.cdx.json`) and
+what the stores add), the server's SBOM (`kotiko-server-X.Y.Z.cdx.json`), the VEX document
+(`kotiko-X.Y.Z.openvex.json`: dependency vulnerabilities that don't affect Kotiko, and why) and
 `SHA256SUMS`. These steps check that what you downloaded was built by this repository's
 release workflow from a tag a maintainer signed. Replace `1.0.0` with the version you have.
 

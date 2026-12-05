@@ -114,7 +114,10 @@ check reads it:
   with the advisory `id`, a `reason` (why it isn't exploitable, with evidence, and what we
   are waiting for), and an `ignoreUntil` date at most 30 days ahead for critical or high
   and 90 days for the rest. After that date the scan fails again, and renewing it is a new
-  review. Remove the entry once the dependency is updated. `mix deps.audit` has no skip
+  review. The same pull request adds a `not_affected` statement, with its justification, to
+  the VEX document [`vex/kotiko.openvex.json`](../../vex/kotiko.openvex.json), which every
+  release carries as `kotiko-X.Y.Z.openvex.json` (`test/unit/vex.test.mjs` fails without
+  it). Remove both once the dependency is updated. `mix deps.audit` has no skip
   list: the same advisory goes in its `--ignore-advisory-ids` in `ci.yml`, under a comment
   with the same reason and date.
 - **Sobelow**: a `# sobelow_skip ["Check.Name"]` comment directly above the function, under
