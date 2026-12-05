@@ -54,7 +54,7 @@ defmodule Kotiko.MixProject do
       {:ecto_sql, "~> 3.12"},
       {:ecto_sqlite3, "~> 0.17"},
       {:credo, "~> 1.7", only: [:dev, :test], runtime: false},
-      {:mix_audit, "~> 2.1", only: [:dev, :test], runtime: false},
+      {:mix_audit, "~> 2.1", only: :audit, runtime: false},
       # Security-focused static analysis (docs/security/dependency-and-static-analysis-policy.md).
       {:sobelow, "~> 0.16", only: [:dev, :test], runtime: false},
       # Slice 30 §11: the CycloneDX SBOM attached to each release (mix sbom.cyclonedx).
