@@ -1,5 +1,5 @@
 {
-  "cldr_version": "48.2.0",
+  "cldr_version": "49.0.0",
   "invalid": [
     "mis",
     "mul",
@@ -142,7 +142,6 @@
     "ewe": "ee",
     "fao": "fo",
     "fas": "fa",
-    "fat": "ak",
     "fij": "fj",
     "fin": "fi",
     "fra": "fr",
@@ -282,6 +281,7 @@
     "mof": "xnt",
     "mol": "ro",
     "mon": "mn",
+    "mrd": "mgp",
     "mri": "mi",
     "msa": "ms",
     "mst": "mry",
@@ -363,6 +363,7 @@
     "scr": "hr",
     "sgl": "isk",
     "sh": "sr-Latn",
+    "shl": "mrh",
     "sin": "si",
     "skk": "oyb",
     "slk": "sk",
@@ -457,6 +458,7 @@
     "yiy": "yrm",
     "yma": "lrr",
     "ymt": "mtm",
+    "yol": "enm",
     "yor": "yo",
     "yos": "zom",
     "yuu": "yug",
