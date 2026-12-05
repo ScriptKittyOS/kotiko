@@ -23,6 +23,7 @@ hero:
 import { Card, CardGrid, LinkCard } from "@astrojs/starlight/components";
 import { Image } from "astro:assets";
 import StoreLinks from "../../components/StoreLinks.astro";
+import { stores } from "../../config";
 import hero from "../../assets/brand/hero-words-moon.png";
 
 Kotiko is a browser extension. You read the news, a recipe or a forum as you always do, and
@@ -78,7 +79,11 @@ to watch.
 
 <StoreLinks />
 
-Until the store listings are live, you can [install Kotiko from its source](/install/#from-source).
+{stores.chrome && stores.firefox ? (
+  <p>Or <a href="/install/#from-source">install a release by hand</a>.</p>
+) : (
+  <p>Until the store listings are live, you can <a href="/install/#from-source">install Kotiko from its source</a>.</p>
+)}
 
 ## Private by design
 

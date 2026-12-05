@@ -59,13 +59,13 @@ browser extension ──▶ your words in the browser ──▶ your AI key or a
 
 ## Install
 
-- **Chrome, Edge and Brave:** coming soon to the Chrome Web Store.
-- **Firefox:** coming soon to Firefox Add-ons.
+- **Chrome, Edge and Brave:** [Chrome Web Store](https://chromewebstore.google.com/detail/jfojipbehhhidilcpjoidchcbjldjoai).
+- **Firefox (desktop and Android):** [Firefox Add-ons](https://addons.mozilla.org/firefox/addon/kotiko/).
 
-Until the listings are live, install Kotiko by hand from the
-[latest release](https://github.com/ScriptKittyOS/kotiko/releases), or, before the first
-release, from this repository's `extension` folder: the
-[install guide](https://kotiko.org/install/#from-source) has the steps for each browser.
+You can also install Kotiko by hand from the
+[latest release](https://github.com/ScriptKittyOS/kotiko/releases) or from this repository's
+`extension` folder: the [install guide](https://kotiko.org/install/#from-source) has the
+steps for each browser.
 Then [get started](https://kotiko.org/start/): your first word takes about a minute, with
 or without an AI key.
 

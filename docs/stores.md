@@ -216,8 +216,8 @@ The first version of each item is uploaded by hand; that creates the item and it
 
 | Store | Id | Listing |
 |---|---|---|
-| Chrome Web Store | (after the first upload) | |
-| Firefox Add-ons | `kotiko@scriptkittyos.com` | (after the first submission) |
+| Chrome Web Store | `jfojipbehhhidilcpjoidchcbjldjoai` | [chromewebstore.google.com/detail/jfojipbehhhidilcpjoidchcbjldjoai](https://chromewebstore.google.com/detail/jfojipbehhhidilcpjoidchcbjldjoai) |
+| Firefox Add-ons | `kotiko@scriptkittyos.com` (slug `kotiko`) | [addons.mozilla.org/firefox/addon/kotiko](https://addons.mozilla.org/firefox/addon/kotiko/) |
 
 ## Release checklist
 

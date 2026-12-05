@@ -7,8 +7,8 @@
 // page and the home page say "Coming soon to …" instead of linking. When a listing goes
 // live, put its URL here: that one line is the whole change.
 export const stores = {
-  chrome: null as string | null, // Chrome Web Store (Chrome, Edge, Brave and other Chromium browsers)
-  firefox: null as string | null, // Firefox Add-ons (addons.mozilla.org), desktop and Android
+  chrome: "https://chromewebstore.google.com/detail/jfojipbehhhidilcpjoidchcbjldjoai" as string | null, // Chrome Web Store (Chrome, Edge, Brave and other Chromium browsers)
+  firefox: "https://addons.mozilla.org/firefox/addon/kotiko/" as string | null, // Firefox Add-ons (addons.mozilla.org), desktop and Android
 };
 
 export const site = {
