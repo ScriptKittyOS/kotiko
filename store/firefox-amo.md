@@ -83,7 +83,7 @@ Firefox build can drop `service_worker` from its copy of the manifest to clear i
 | Name | From the package: `extStoreName` (AMO allows 50 characters) |
 | Summary | From the package: `extDescription` (AMO allows 250) |
 | Description | `description` in [`listing/en.json`](listing/en.json) |
-| Categories | Language Support; Education |
+| Categories | Language Support (AMO has no Education category for extensions) |
 | Support email | `hello@scriptkittyos.com` |
 | Support site | `https://kotiko.org/` |
 | Homepage | `https://kotiko.org/` |
