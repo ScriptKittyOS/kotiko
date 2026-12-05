@@ -112,6 +112,37 @@ test("with no provider at all, 'word = meaning' adds and swaps with no network r
   await expect(page.locator("#p1")).toHaveText(P1);
 });
 
+// SCR-844 F2: words in this browser keep their tombstones in its own store, where no
+// storage change announces them; the open dashboard's Recently deleted follows anyway.
+test("an open dashboard's Recently deleted follows deletes and restores without a reload", async ({ context, extensionId, popup }) => {
+  await popup.add("дом = house");
+  const line = await popup.add("кот = cat");
+  const dash = await context.newPage();
+  await dash.goto(`chrome-extension://${extensionId}/dashboard.html`);
+  await expect(dash.locator("#app")).toHaveAttribute("data-ready", "true");
+  const row = (native) => dash.locator(".wrow", { has: dash.locator(".w-native", { hasText: native }) });
+  await expect(row("дом")).toHaveCount(1);
+
+  // Deleted on the dashboard itself, then shown under Recently deleted.
+  await row("дом").click();
+  await dash.keyboard.press("Delete");
+  await expect(row("дом")).toHaveCount(0);
+  await dash.locator('[data-filter="status"]').click();
+  await dash.getByRole("menuitemradio", { name: "Recently deleted" }).click();
+  await expect(row("дом")).toHaveCount(1);
+
+  // Ctrl+Z brings it back, and it leaves Recently deleted.
+  await dash.locator("#grid").focus();
+  await dash.keyboard.press("Control+z");
+  await expect(row("дом")).toHaveCount(0);
+  await expect.poll(() => dash.evaluate(() => chrome.runtime.sendMessage({ type: "words.list" }).then((r) => r.words.map((w) => w.native).sort()))).toEqual(["дом", "кот"]);
+
+  // Removed in the popup (its Undo of the add) while the dashboard stays open.
+  await line.locator('[data-action="undo"]').click();
+  await expect(line).toHaveText(/^Removed кот/);
+  await expect(row("кот")).toHaveCount(1);
+});
+
 // Slice 24 §7: with no lookups at all, a word that needs one waits; "Add it yourself" saves
 // it from a small form, with the language from the picker (a real <dialog> here).
 test("Add it yourself: the form in the line, the language picker, saved with no lookup", async ({ server, popup }) => {

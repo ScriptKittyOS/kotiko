@@ -630,6 +630,10 @@ changed.
   background records words deleted from extension pages in `storage.local.recentlyDeleted`
   (30 days, at most 5,000) and the view reads that. Words deleted on Telegram or another
   device don't appear there until [39](../39-multi-device-sync/SPEC.md)'s change feed.
+  With words in this browser (slice 11) the view reads the store's own tombstones, which no
+  storage key mirrors: the projection's `wordsVersion` carries `deleted: true` when its
+  writes deleted, restored or imported words, and the open view reloads on it, its own
+  deletes and Undo included (SCR-844).
 - **Selection and bulk** (§6): click, Shift+click, Ctrl/Cmd+click, checkboxes on hover and
   on every row once something is checked, Ctrl/Cmd+A; the floating bar with Pause, Resume,
   Move to…, Delete (Restore in Recently deleted), each undoable. 500 words delete in one

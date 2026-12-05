@@ -6,11 +6,13 @@
 // to storage.local in one `set`. Only swappable words (active), only for the learner's
 // current bases, in the compact shape the matcher and the word card read today: forms as
 // the texts of enabled forms, newest first, and the optional fields left out when empty.
+// `wordsVersion.deleted` is true when one of the writes deleted or restored a word, so an
+// open dashboard reloads its Recently deleted list (kept in the store, not in storage).
 // No DOM, so it runs in the background (globalThis.KotikoProjection) and in Node tests.
 //
 //   KotikoProjection.project(records, bases) -> [compact word]
 //   const p = KotikoProjection.createProjector({ list, storage, bases, enabled, debounceMs });
-//   p.schedule({by: clientId}); await p.flush();
+//   p.schedule({by: clientId, deleted}); await p.flush();
 (() => {
   const SWAP = new Set(["active", "well_known"]);
   const OPTIONAL = ["romanization", "note", "native_vocalized", "pronunciation", "pronunciation_careful", "pronunciation_source", "sense"];
@@ -44,15 +46,19 @@
     // Who caused the writes since the last projection: one page's client id, or null
     // (several writers, the popup, the background). The dashboard ignores its own echoes.
     let by;
+    // Whether a write since the last projection deleted or restored a word.
+    let deleted = false;
 
-    async function write(writer) {
+    async function write(writer, tombstones) {
       if (!(await enabled())) return false;
       const items = async (get) => {
         const b = await bases(get);
         const words = project(await list(), b);
         const prev = (await get({ wordsVersion: null })).wordsVersion;
         n = Math.max(n, typeof prev?.n === "number" ? prev.n : 0) + 1;
-        return { words, baseLangs: b, wordsVersion: { n, at: now(), by: writer ?? null } };
+        const version = { n, at: now(), by: writer ?? null };
+        if (tombstones) version.deleted = true;
+        return { words, baseLangs: b, wordsVersion: version };
       };
       // The bases are read and the list for them written in one step where the storage
       // can (the background's trusted copy, `update`): a change of bases while the store's
@@ -66,9 +72,11 @@
       timer = null;
       const done = waiters;
       const writer = by;
+      const tombstones = deleted;
       waiters = [];
       by = undefined;
-      running = running.then(() => write(writer)).then(
+      deleted = false;
+      running = running.then(() => write(writer, tombstones)).then(
         (r) => done.forEach((w) => w.resolve(r)),
         (e) => {
           onError(e);
@@ -80,15 +88,17 @@
 
     return {
       // Coalesces writes: one projection 100 ms after the last change.
-      schedule({ by: writer = null } = {}) {
+      schedule({ by: writer = null, deleted: d = false } = {}) {
         by = by === undefined || by === writer ? writer : null;
+        deleted ||= d === true;
         if (timer) clearTimer(timer);
         timer = setTimer(run, debounceMs);
         return new Promise((resolve) => waiters.push({ resolve }));
       },
       // Writes now (tests, mode switches); resolves once written.
-      flush({ by: writer = null } = {}) {
+      flush({ by: writer = null, deleted: d = false } = {}) {
         by = by === undefined || by === writer ? writer : null;
+        deleted ||= d === true;
         if (timer) clearTimer(timer);
         const p = new Promise((resolve) => waiters.push({ resolve }));
         run();

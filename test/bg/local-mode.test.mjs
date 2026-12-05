@@ -296,6 +296,28 @@ describe("a fresh install keeps words in this browser (slice 11)", () => {
     assert.equal((await bg.send({ type: "job.refresh" })).state, "paused", "a provider: no longer waiting for one");
   });
 
+  test("a delete or restore anywhere tells an open dashboard to reload Recently deleted (SCR-844 F2)", async () => {
+    const bg = loadBackground({ local: { baseLangs: ["en"] } });
+    await bg.k.ready();
+    const save = (native, gloss) => bg.send({ type: "words.save", words: [{ lang: "ru", native, base_lang: "en", gloss }], clientId: "dash-1" });
+    const cat = (await save("кошка", "cat")).results[0].word.id;
+    const dog = (await save("собака", "dog")).results[0].word.id;
+    await bg.until(() => bg.store.wordsVersion?.n >= 1 && bg.store.words?.length === 2);
+    assert.equal(bg.store.wordsVersion.deleted, undefined, "adding a word leaves the tombstones alone");
+    // Each change event the dashboard would see, in order.
+    const versions = [];
+    bg.fake.chrome.storage.onChanged.addListener((changes, area) => area === "local" && changes.wordsVersion && versions.push(changes.wordsVersion.newValue));
+    const tombstones = async (fn, by) => {
+      versions.length = 0;
+      await fn();
+      return bg.until(() => versions.find((v) => typeof v.n === "number" && v.by === by)).then((v) => v.deleted === true);
+    };
+    assert.equal(await tombstones(() => bg.send({ type: "words.write", ops: [{ op: "delete", id: cat }], clientId: "dash-1" }), "dash-1"), true, "the dashboard's own delete");
+    assert.equal(await tombstones(() => bg.send({ type: "words.write", ops: [{ op: "restore", id: cat }], clientId: "dash-1" }), "dash-1"), true, "its Undo");
+    assert.equal(await tombstones(() => bg.send({ type: "remove", id: dog }, POPUP), null), true, "the popup's Undo of an add");
+    assert.equal(await tombstones(() => bg.send({ type: "words.write", ops: [{ op: "patch", id: cat, patch: { note: "x" } }], clientId: "dash-1" }), "dash-1"), false, "an edit");
+  });
+
   test("the provider's errors become slice 25 codes on the job, and quota waits until the reset", async () => {
     srv.reset();
     const bg = loadBackground({ local: { baseLangs: ["en"], wordsHome: "local" } });

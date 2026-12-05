@@ -533,8 +533,9 @@ server's fake model.*
   `words`, `baseLangs` and `wordsVersion`. Forms are projected as the texts of enabled forms
   (what today's matcher reads; slice 14 can switch to the flags). `wordsVersion` keeps
   slice 21's `{at, by}` and adds the integer `n`, so the dashboard still ignores its own
-  echoes. 5,000 words: about 1 ms to build, 14 ms to build and write (`npm run perf`,
-  budgets 30 and 50 ms).
+  echoes, and `deleted: true` when a delete, restore or import was among the writes, so an
+  open dashboard reloads Recently deleted (SCR-844). 5,000 words: about 1 ms to build,
+  14 ms to build and write (`npm run perf`, budgets 30 and 50 ms).
 - `spec/providers.json` (eight presets; copied into `extension/spec/` and `KOTIKO_SPEC`),
   `extension/lib/llm/catalog.js` (the twin of `Kotiko.LLM.Catalog`'s filter, order and
   health) and `extension/lib/llm/client.js`: cache, quota gate (`/key`, estimated between

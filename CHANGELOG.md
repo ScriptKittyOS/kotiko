@@ -7,6 +7,9 @@ Conventional Commits by release-please.
 
 - The dashboard's Add words sheet no longer shows a stray "null" beside "Learning" when you
   read one language.
+- With your words kept in this browser, the dashboard's Recently deleted now shows a word as
+  soon as you delete it, here or from the popup, and drops it when you restore it or press
+  Undo, without reloading the page.
 
 ## [1.0.1](https://github.com/ScriptKittyOS/kotiko/compare/v1.0.0...v1.0.1) (2026-10-08)
 

@@ -978,8 +978,11 @@ const refresh = globalThis.KotikoRefreshJob.createRefreshJob({
   now,
 });
 
-// Every committed write updates the pages' list once, 100 ms later.
-getStore().then((store) => store.onCommit((info) => projector.schedule({ by: info?.by ?? null }))).catch(() => {});
+// Every committed write updates the pages' list once, 100 ms later. Writes that can delete
+// or restore a word say so, for the dashboard's Recently deleted (tombstones live in the
+// store, so no storage key changes with them).
+const TOMBSTONE_WRITES = new Set(["remove", "restore", "import", "undo-import"]);
+getStore().then((store) => store.onCommit((info) => projector.schedule({ by: info?.by ?? null, deleted: TOMBSTONE_WRITES.has(info?.reason) }))).catch(() => {});
 
 // ── moving words between this browser and a server (slice 11 section 6) ────────────
 

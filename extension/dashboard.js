@@ -289,12 +289,18 @@
     return loading;
   }
 
+  // Reloads can overlap (a delete, then Undo right away): only the newest answer counts.
+  let deletedSeq = 0;
   async function loadDeleted() {
+    const seq = ++deletedSeq;
+    let entries;
     try {
-      state.deleted = await source.deleted();
+      entries = await source.deleted();
     } catch {
-      state.deleted = [];
+      entries = [];
     }
+    if (seq !== deletedSeq) return;
+    state.deleted = entries;
     rebuildDeleted();
     if (isDeletedView()) {
       resort();
@@ -446,6 +452,7 @@
         restored.push(res.word);
       } else problem ??= res;
     });
+    deletedSeq++; // a reload already under way may have read the list before the restore
     state.deleted = state.deleted.filter((e) => !recordIds.includes(e.id) || !restored.some((w) => w.id === e.id));
     rebuildDeleted();
     rebuild();
