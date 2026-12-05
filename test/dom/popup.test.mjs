@@ -186,6 +186,7 @@ describe("states", () => {
     assert.deepEqual(chips.map((c) => c.querySelector(".chip-label").textContent), ["Русский", "العربية", "Español", "日本語"]);
     assert.equal(chips[0].getAttribute("aria-label"), "Russian, Русский, 3 words, shown");
     assert.equal(chips[3].getAttribute("aria-label"), "Japanese, 日本語, 1 word, shown");
+    assert.equal(chips[0].textContent, "Русский 3", "the chip's text keeps its words apart, so the name contains it (WCAG 2.5.3)");
     assert.equal(chips[0].getAttribute("aria-pressed"), "true");
     assert.equal(chips[1].querySelector(".chip-label").lang, "ar");
     assert.deepEqual(chips.map((c) => c.tabIndex), [0, -1, -1, -1], "one tab stop for the chip toolbar");
