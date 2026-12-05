@@ -14,6 +14,15 @@ updates:
     groups:
       npm-minor-and-patch:
         update-types: [minor, patch]
+    # react and react-dom serve only the e2e fixture test/fixtures/pages/react-list.html,
+    # which is a React 18 app on purpose (React 18's UMD builds load without a bundler;
+    # React 19 has none). React 19 coverage is a second fixture of its own (SCR-464), so
+    # these stay on 18.x and get its patches.
+    ignore:
+      - dependency-name: react
+        update-types: ["version-update:semver-major"]
+      - dependency-name: react-dom
+        update-types: ["version-update:semver-major"]
   # The docs site (slice 44) has its own package.json and lockfile.
   - package-ecosystem: npm
     directory: /site
