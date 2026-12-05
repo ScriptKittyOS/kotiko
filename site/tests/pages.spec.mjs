@@ -71,12 +71,43 @@ async function open(browser, url, colorScheme) {
   return { context, page, outside, refused };
 }
 
+// One finding is accepted, and only in this exact shape. From 4.14, axe-core runs
+// label-content-name-mismatch (WCAG 2.5.3 Label in Name) by default, and it reports
+// Starlight's header search button at desktop width: the button shows "Search" and the
+// shortcut hint ("Ctrl K"), and is named "Search". The hint is a symbol for a key
+// press, not part of the label (Understanding 2.5.3, "Symbolic text characters"), and
+// assistive technology gets it from aria-keyshortcuts; "click Search" works. Starlight
+// keeps the markup as it is (withastro/starlight#4260, closed as not planned), and it
+// is theirs, not this site's. The finding is dropped only while all of that holds: the
+// name equals the visible word, the rest of the visible text is the <kbd> hint, and
+// aria-keyshortcuts is set. Any other element, or this one changed, still fails.
+const SEARCH_BUTTON = "site-search > button[data-open-modal]";
+
 async function axe(page) {
   await page.evaluate(AXE);
-  return page.evaluate(async (tags) => {
+  return page.evaluate(async ({ tags, searchButton }) => {
     const r = await globalThis.axe.run(document, { runOnly: { type: "tag", values: tags }, resultTypes: ["violations"] });
-    return r.violations.map((v) => ({ id: v.id, impact: v.impact, help: v.help, nodes: v.nodes.map((n) => n.target.join(" ")).slice(0, 5) }));
-  }, WCAG);
+    const words = (s) => (s ?? "").trim().replace(/\s+/g, " ").toLowerCase();
+    const acceptedHint = (el) => {
+      if (!el?.matches(searchButton) || !el.getAttribute("aria-keyshortcuts")) return false;
+      const rest = el.cloneNode(true);
+      const hints = rest.querySelectorAll(":scope > kbd");
+      if (hints.length !== 1 || !words(hints[0].textContent)) return false;
+      hints[0].remove();
+      return words(rest.textContent) === words(el.getAttribute("aria-label")) && words(rest.textContent) !== "";
+    };
+    return r.violations
+      .map((v) => ({
+        id: v.id,
+        impact: v.impact,
+        help: v.help,
+        nodes: v.nodes
+          .filter((n) => !(v.id === "label-content-name-mismatch" && n.target.length === 1 && acceptedHint(document.querySelector(n.target[0]))))
+          .map((n) => n.target.join(" "))
+          .slice(0, 5),
+      }))
+      .filter((v) => v.nodes.length);
+  }, { tags: WCAG, searchButton: SEARCH_BUTTON });
 }
 
 for (const url of pages()) {
