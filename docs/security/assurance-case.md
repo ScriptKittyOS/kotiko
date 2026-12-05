@@ -258,11 +258,12 @@ These match "What you can't expect" in the [requirements](requirements.md).
   50,000 signed requests the server remembers at once).
 - **Response hardening headers** (`X-Content-Type-Options` and similar) are not sent yet;
   only `/health` sends `cache-control: no-store`. Planned (slice 01 section 7).
-- **No enforced second review.** The `main` ruleset requires the CI checks but no
-  approving review, so one maintainer account (or a stolen token with write access) can
-  merge its own pull request, including changes to `.github/allowed_signers` and the
-  workflows. Accepted while one maintainer does nearly all the work
-  ([CODE_REVIEW.md](../CODE_REVIEW.md), step 2). The release tag and the store upload still
+- **Second review: enforced, but two people.** Since 2026-12-05 the `main` ruleset
+  requires an approving review from someone other than the author, with no bypass, so one
+  maintainer account (or a stolen token with write access) can no longer merge its own
+  pull request alone ([CODE_REVIEW.md](../CODE_REVIEW.md), step 2). With two
+  maintainers, both accounts acting together still can, including changes to
+  `.github/allowed_signers` and the workflows; code-owner review isn't required. The release tag and the store upload still
   need the release manager: only they can create a `v*` tag, and the `release`
   environment's reviewer approves each upload. A pull request can also change a workflow
   itself, and that change runs on the pull request; only review catches it.

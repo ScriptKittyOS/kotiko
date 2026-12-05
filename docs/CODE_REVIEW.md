@@ -1,6 +1,6 @@
 # Code review
 
-Last reviewed: 2026-10-06.
+Last reviewed: 2026-12-05.
 
 How a change to Kotiko is reviewed: who reviews, what they check, and what a change needs
 before it merges. It applies to every pull request, from a maintainer, a contributor or an
@@ -15,9 +15,11 @@ agent. The rules contributors follow while writing a change are in
    A red check is the author's to fix, not the reviewer's to wave through.
 2. **One reviewer who isn't the author** reads the whole diff on GitHub and leaves a
    review: *Approve*, or *Request changes* with each problem as a comment on its line.
-   While Kotiko has few maintainers, the lead maintainer may merge their own change after
-   CI passes. GOVERNANCE.md and MAINTAINERS.md say who the maintainers are, and the aim
-   is that every change gets a second person's review.
+   The `main` ruleset requires this approval for every change, from every account (since
+   2026-12-05), and a new commit dismisses it, so the approval is always of the final
+   version. An agent never approves: its approval would come from a maintainer's account
+   without a second person behind it. GOVERNANCE.md and MAINTAINERS.md say who the
+   maintainers are.
 3. **Every review thread is resolved** before merging (the ruleset enforces this),
    either by a change or by a reply the reviewer accepts.
 4. **Merge** with a merge commit. The author or a maintainer merges; nobody bypasses the
