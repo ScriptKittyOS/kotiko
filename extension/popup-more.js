@@ -50,14 +50,23 @@
           const rest = q ? (await allLanguages()).filter((o) => !first.includes(o.lang) && match(o)).slice(0, 30) : [];
           const shown = [...mine.filter(match), ...rest];
           list.replaceChildren(...(shown.length ? shown.map(option) : [el("li", { class: "picker-none" }, t("lang_none"))]));
+          return shown;
         };
-        search.addEventListener("input", show);
+        let listed = show();
+        search.addEventListener("input", () => (listed = show()));
+        // Enter picks the first language listed, as the dashboard's picker does (not while
+        // an input method is still composing the text).
+        search.addEventListener("keydown", async (e) => {
+          if (e.key !== "Enter" || e.isComposing) return;
+          e.preventDefault();
+          const [top] = await listed;
+          if (top && dialog.isConnected) done(top.lang);
+        });
         dialog.addEventListener("cancel", (e) => (e.preventDefault(), done(null)));
         // Esc closes it from the search field too (there, the browser would only clear the text).
         dialog.addEventListener("keydown", (e) => e.key === "Escape" && (e.preventDefault(), done(null)));
         dialog.addEventListener("click", (e) => e.target === dialog && done(null));
         document.body.append(dialog);
-        show();
         dialog.showModal?.();
         search.focus();
       });

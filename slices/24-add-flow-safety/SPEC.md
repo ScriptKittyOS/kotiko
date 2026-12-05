@@ -435,7 +435,8 @@ Built 2026-10-05 (§§6-9):
 
 - **Wrong language (§6).** The language on a created line is a chip. It opens the picker:
   the learner's languages first, then every language in `spec/languages.json` by name,
-  own name or code. `jobs.relang {id, key, lang}` makes a new job with that hint
+  own name or code; Enter in its search box picks the first one listed, as the
+  dashboard's picker does (SCR-844). `jobs.relang {id, key, lang}` makes a new job with that hint
   (`replaces: {id, key}`). Once it's done, the old word is undone and its job marked
   `replacedBy`, so the popup shows only the new line. Undoing the new word brings the old
   one back.

@@ -923,6 +923,26 @@ describe("the add box's language controls (24 §6-§9)", () => {
     assert.equal(p.$(".picker"), null, "closed");
   });
 
+  test("the picker takes Enter: the first language it lists, even typed before the list has loaded (SCR-844 F4)", async () => {
+    const p = await openPopup({ local: { ...CONNECTED, words: WORDS, addJobs: [created()] } });
+    p.$('#jobs [data-action="relang"]').click();
+    await p.settle();
+    const search = p.$(".picker input[type=search]");
+    const enter = () => search.dispatchEvent(new p.win.KeyboardEvent("keydown", { key: "Enter", bubbles: true, cancelable: true }));
+    search.value = "zzqx";
+    search.dispatchEvent(new p.win.Event("input"));
+    enter();
+    await p.settle();
+    assert.ok(p.$(".picker"), "nothing listed: Enter does nothing");
+    search.value = "ital";
+    search.dispatchEvent(new p.win.Event("input"));
+    enter();
+    await p.settle();
+    for (let i = 0; i < 20 && p.$(".picker"); i++) await sleep(10);
+    assert.equal(p.$(".picker"), null, "closed");
+    assert.equal(p.fake.calls.sendMessage.find((m) => m.type === "jobs.relang")?.lang, "it");
+  });
+
   test("a job re-added in another language gives way to the new one", async () => {
     const p = await openPopup({ local: { ...CONNECTED, words: WORDS, addJobs: [created({ replacedBy: "x" })] } });
     assert.equal(p.$('#jobs [data-kind="word"]'), null);

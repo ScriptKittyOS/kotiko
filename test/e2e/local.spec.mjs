@@ -165,6 +165,29 @@ test("Add it yourself: the form in the line, the language picker, saved with no 
   expect((await server.state()).log).toEqual([], "no request from the extension");
 });
 
+// SCR-844 F4: Enter in the picker's search box picks the first language it lists, as the
+// dashboard's picker does; with nothing listed it does nothing.
+test("the popup's language picker: Enter picks the first match", async ({ popup }) => {
+  const line = await popup.add("gatto");
+  await line.locator('[data-action="manual"]').click();
+  const form = line.locator("form.manual-form");
+  const language = form.locator('[data-action="language"]');
+  await language.click();
+  const picker = (await popup.page()).locator("dialog.picker");
+  const search = picker.locator("input[type=search]");
+  await expect(search).toBeFocused();
+  await search.pressSequentially("zzqx");
+  await expect(picker.locator(".picker-none")).toBeVisible();
+  await search.press("Enter");
+  await expect(picker).toBeVisible();
+  await search.fill("");
+  await search.pressSequentially("ital");
+  await search.press("Enter");
+  await expect(picker).toHaveCount(0);
+  await expect(language).toHaveText("Italian");
+  await expect(language).toBeFocused();
+});
+
 test("closing the popup during a lookup still saves the word; reopening shows the result", async ({ context, extensionId, server, popup }) => {
   await setUpLookups(context, extensionId, server.llmUrl);
   await server.control({ llmDelayMs: 1500 });

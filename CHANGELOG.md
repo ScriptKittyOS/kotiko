@@ -14,6 +14,8 @@ Conventional Commits by release-please.
   your place: the keyboard focus stays on that word in the list, on the next word if it
   left the list, or on the inspector's Move button. Choosing from any of the dashboard's
   menus now returns focus to the button that opened it.
+- In the popup's language picker, pressing Enter in the search box now picks the first
+  language it lists, as the dashboard's picker does.
 
 ## [1.0.1](https://github.com/ScriptKittyOS/kotiko/compare/v1.0.0...v1.0.1) (2026-10-08)
 
