@@ -66,6 +66,16 @@ export function checkChangelog(text, version) {
         "(they're the plain-language notes learners read) in the release PR, then tag.",
     );
   }
+  // A pull request merged with a merge commit reaches release-please twice: as its commit,
+  // and as the merge commit, whose body is the PR's title. When the two read the same, the
+  // entry is listed twice (with different hashes); keep one in the release PR.
+  const seen = new Set();
+  for (const line of section.split("\n")) {
+    const entry = /^\* (.+?)(?: \(\[[0-9a-f]{7,40}\]\([^)]*\)\))?$/.exec(line.trim())?.[1];
+    if (!entry) continue;
+    if (seen.has(entry)) problems.push(`The ${version} section lists "${entry}" more than once. Keep one in the release PR.`);
+    seen.add(entry);
+  }
   if (/^#{2,4} .*BREAKING CHANGES/m.test(section) && !/^#{2,4} Upgrade notes\b/im.test(section)) {
     problems.push(
       `The ${version} section has breaking changes but no "### Upgrade notes" (what changed, who is affected, the steps; slice 30 §11).`,
