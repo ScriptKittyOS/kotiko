@@ -49,7 +49,7 @@ restores the page for searching.
 
 | Check | Where | What it covers |
 |---|---|---|
-| axe-core 4.13.0, WCAG 2.0/2.1/2.2 A and AA rules | `test/e2e/a11y.spec.mjs` | Every surface and state in the table below, light and dark: zero violations |
+| axe-core 4.14.1, WCAG 2.0/2.1/2.2 A and AA rules | `test/e2e/a11y.spec.mjs` | Every surface and state in the table below, light and dark: zero violations |
 | Keyboard walk | same file, `test/helpers/a11y-checks.mjs` | Tab reaches every control; each shows a focus indicator (outline or ring, else a screenshot difference); none is hidden under a sticky header or bar (2.4.11); modal layers keep Tab inside |
 | Target size | same | Every pointer target at least 24 × 24 CSS px (2.5.8), WCAG's inline-link exception aside; the word card's buttons too |
 | Text spacing | same | WCAG's 1.4.12 overrides cut no text off, except in the word list's one-line rows (the inspector shows every field whole) |

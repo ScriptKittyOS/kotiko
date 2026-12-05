@@ -68,6 +68,15 @@ async function expectedStops(page) {
 export async function tabWalk(page, { max = 250 } = {}) {
   await page.evaluate(describeFn);
   await page.addStyleTag({ content: "*, *::before, *::after { caret-color: transparent !important; }" }).catch(() => {});
+  // Every scroll position, so the walk leaves the page as it found it. Tab scrolls each
+  // stop into view; without this, the checks that run next (axe in the other theme) see
+  // whatever the last stop left, such as a scrolling row stopped at its end with a card
+  // half outside it, and axe reads only the on-screen part of that card's text.
+  await page.evaluate(() => {
+    globalThis.__kScroll = [document.scrollingElement, ...document.querySelectorAll("*")]
+      .filter((n) => n && (n.scrollTop || n.scrollLeft || n.scrollHeight > n.clientHeight || n.scrollWidth > n.clientWidth))
+      .map((n) => [n, n.scrollLeft, n.scrollTop]);
+  });
   // Start at the top of the page (or of the open modal layer): a focusable marker put first
   // in the body sets the browser's sequential focus starting point, then goes away.
   await page.evaluate(() => {
@@ -191,6 +200,10 @@ export async function tabWalk(page, { max = 250 } = {}) {
     if (left.get(e.name)) left.set(e.name, left.get(e.name) - 1);
     else problems.push(`not reachable with Tab: ${e.name}`);
   }
+  await page.evaluate(() => {
+    for (const [n, left, top] of globalThis.__kScroll ?? []) if (n.isConnected) n.scrollTo({ left, top, behavior: "instant" });
+    delete globalThis.__kScroll;
+  });
   return { stops, problems };
 }
 
