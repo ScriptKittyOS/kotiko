@@ -34,7 +34,7 @@
     "react": "18.3.1",
     "react-dom": "18.3.1",
     "stopwords-iso": "1.1.0",
-    "web-ext": "10.8.0"
+    "web-ext": "10.9.0"
   },
   "overrides": {
     "shell-quote": "1.11.0",
