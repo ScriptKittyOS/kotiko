@@ -3,6 +3,13 @@
 All notable changes to Kotiko. From the next release on, this file is generated from
 Conventional Commits by release-please.
 
+## [1.0.3](https://github.com/ScriptKittyOS/kotiko/compare/v1.0.2...v1.0.3) (2026-12-07)
+
+
+### Bug fixes
+
+* **deps:** override minimatch to 11.0.10 under multimatch ([19524f2](https://github.com/ScriptKittyOS/kotiko/commit/19524f20ff133213aefb7a2edd5134a7b1e9a56a))
+
 ## [1.0.2](https://github.com/ScriptKittyOS/kotiko/compare/v1.0.1...v1.0.2) (2026-12-05)
 
 Small fixes to the dashboard and popup, clearer wording about unencrypted server
