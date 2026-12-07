@@ -129,11 +129,9 @@ All of these are the maintainer's to do; nothing in the repository can do them.
     The release workflow builds only a tag signed by a key in `.github/allowed_signers`,
     under the name it was signed with, so a tag can't be moved after a release and an
     unsigned or renamed one releases nothing.
-  - `main` takes changes only through pull requests whose required CI checks pass (no force
-    pushes or deletion, no bypass). It doesn't require an approving review: a maintainer
-    can merge their own pull request once the checks pass. That is an accepted risk while
-    one maintainer does nearly all the work ([CODE_REVIEW.md](CODE_REVIEW.md), step 2);
-    review by a second maintainer is the aim, not yet enforced.
+  - `main` takes changes only through pull requests whose required CI checks pass and that
+    someone other than the author approved (no force pushes or deletion, no bypass; the
+    approval rule since 2026-12-05, [CODE_REVIEW.md](CODE_REVIEW.md), step 2).
   - GitHub allows push rulesets only on private repositories, so the old push ruleset is
     disabled; CI's required `secrets` job rejects `.env`, database, private-key and token
     files and files over 10 MB instead (`scripts/check-forbidden-files.mjs`), along with

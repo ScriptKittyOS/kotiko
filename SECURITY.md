@@ -2,7 +2,20 @@
 
 ## Supported versions
 
-Only the latest release gets security fixes: from 1.0.0 on, the latest 1.x. Release candidates (`vX.Y.Z-rc.N` pre-releases, for review) and versions older than 1.0.0 get none.
+Only the latest release is supported. It gets bug and security fixes until the next
+release replaces it; a fix ships as a new release, never as a change to an old one, so
+updating is how you get it. The browser stores update the extension for you; a server you
+run yourself you update by hand (the release notes say how).
+
+| Version | Support |
+| --- | --- |
+| The latest release (see [Releases](https://github.com/ScriptKittyOS/kotiko/releases/latest)) | Bug and security fixes, until the next release |
+| Any older release, including earlier 1.x | None: update to the latest |
+| Release candidates (`vX.Y.Z-rc.N` pre-releases, for review) and versions before 1.0.0 | None |
+
+The extension works with a Kotiko server of the same minor version and the one before it
+(extension 1.1 with server 1.0 and 1.1); each release's notes state it. For help that isn't
+a security report, see [kotiko.org](https://kotiko.org/) or open an issue.
 
 ## Reporting a vulnerability
 
