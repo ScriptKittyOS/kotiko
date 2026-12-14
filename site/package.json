@@ -17,8 +17,8 @@
   },
   "devDependencies": {
     "@astrojs/starlight": "0.43.2",
-    "@playwright/test": "1.65.2",
-    "astro": "7.4.14",
+    "@playwright/test": "1.66.0",
+    "astro": "7.5.0",
     "axe-core": "4.14.1",
     "sharp": "0.35.6"
   },
