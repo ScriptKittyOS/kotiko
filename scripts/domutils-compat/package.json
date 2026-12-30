@@ -1,0 +1,13 @@
+{
+  "name": "domutils",
+  "version": "4.1.2-kotiko-compat",
+  "description": "domutils 4 with the helpers cheerio still imports from domutils 3; see index.mjs.",
+  "private": true,
+  "license": "Apache-2.0",
+  "type": "module",
+  "exports": "./index.mjs",
+  "dependencies": {
+    "domhandler": "6.0.1",
+    "domutils-v4": "npm:domutils@4.1.2"
+  }
+}
