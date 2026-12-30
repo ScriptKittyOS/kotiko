@@ -41,13 +41,13 @@
     "shell-quote": "1.11.0",
     "@devicefarmer/adbkit": "$@devicefarmer/adbkit",
     "eslint": {
-      "minimatch": "11.0.10"
+      "minimatch": "11.0.25"
     },
     "@eslint/config-array": {
-      "minimatch": "11.0.10"
+      "minimatch": "11.0.25"
     },
     "multimatch": {
-      "minimatch": "11.0.10"
+      "minimatch": "11.0.25"
     },
     "cheerio": {
       "css-what": "8.1.0",
